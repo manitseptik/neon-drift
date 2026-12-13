@@ -2407,24 +2407,26 @@
       vx: 0,
       vy: 0,
       gravity: 1350,
-      jumpVel: -690,
+      jumpVel: -840,
       maxClimb: 0,
       starsCollected: 0,
       safetyBalloon: false,
+      lastWasFragile: false,
       platforms: [],
       starsList: []
     };
 
     function createJumpPlatform(y, forceNormal = false) {
-      const pw = Math.min(96, width * 0.23);
+      const pw = Math.min(98, width * 0.24);
       const x = pw / 2 + 14 + Math.random() * (width - pw - 28);
       const roll = Math.random();
       let type = 'NORMAL';
       if (!forceNormal) {
         if (roll < 0.22) type = 'MOVING';
         else if (roll < 0.36) type = 'SPRING';
-        else if (roll < 0.48) type = 'FRAGILE';
+        else if (roll < 0.48 && !jumper.lastWasFragile) type = 'FRAGILE';
       }
+      jumper.lastWasFragile = (type === 'FRAGILE');
       return {
         x,
         y,
@@ -2445,6 +2447,7 @@
       jumper.maxClimb = 0;
       jumper.starsCollected = 0;
       jumper.safetyBalloon = pilot.id === 'zeynep';
+      jumper.lastWasFragile = false;
       jumper.platforms = [];
       jumper.starsList = [];
 
@@ -2459,7 +2462,7 @@
         broken: false
       });
 
-      const gap = 88;
+      const gap = 82;
       for (let i = 1; i <= 12; i++) {
         const py = height * 0.82 - i * gap;
         const plat = createJumpPlatform(py, i < 3);
@@ -2557,7 +2560,7 @@
       jumper.platforms.forEach(p => { if (p.y < highestY) highestY = p.y; });
 
       while (highestY > -40) {
-        highestY -= 86 + Math.random() * 14;
+        highestY -= 78 + Math.random() * 16;
         const newPlat = createJumpPlatform(highestY, false);
         jumper.platforms.push(newPlat);
         if (Math.random() < 0.45) {
