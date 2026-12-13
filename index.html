@@ -7,10 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NEON DRIFT" />
+  <meta name="apple-mobile-web-app-title" content="NEON ARCADE" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2305070f'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%2300f3ff' stroke-width='6'/%3E%3Cpolygon points='64,26 92,88 64,74 36,88' fill='%23ff007f'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2305070f'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%2300f3ff' stroke-width='6'/%3E%3Cpolygon points='64,26 92,88 64,74 36,88' fill='%23ff007f'/%3E%3C/svg%3E" />
-  <title>NEON DRIFT - Mobil Arcade Oyun</title>
+  <title>NEON ARCADE HUB - 3'lü Mobil Oyun Merkezi</title>
   <style>
     /* =========================================================================
        GENEL STİLLER VE NEON TEMA DEĞİŞKENLERİ (MOBİL ÖNCELİKLİ)
@@ -22,11 +22,12 @@
       --neon-purple: #b829ff;
       --neon-green: #00ff88;
       --neon-yellow: #ffe600;
-      --panel-bg: rgba(9, 13, 28, 0.92);
+      --neon-orange: #ff9900;
+      --panel-bg: rgba(9, 13, 28, 0.94);
       --safe-top: env(safe-area-inset-top, 10px);
-      --safe-bottom: env(safe-area-inset-bottom, 16px);
-      --safe-left: env(safe-area-inset-left, 12px);
-      --safe-right: env(safe-area-inset-right, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 14px);
+      --safe-left: env(safe-area-inset-left, 10px);
+      --safe-right: env(safe-area-inset-right, 10px);
     }
 
     * {
@@ -58,7 +59,7 @@
     }
 
     /* =========================================================================
-       ÜST GÖSTERGE PANELİ (MOBİL ÇENTİK & KOMPAKT HUD)
+       ÜST GÖSTERGE PANELİ (HUD)
        ========================================================================= */
     #hud {
       position: fixed;
@@ -74,6 +75,10 @@
       gap: 6px;
     }
 
+    #hud.hidden {
+      display: none;
+    }
+
     .hud-group {
       display: flex;
       flex-direction: column;
@@ -81,7 +86,7 @@
     }
 
     .hud-box {
-      background: rgba(10, 15, 32, 0.78);
+      background: rgba(10, 15, 32, 0.8);
       border: 1px solid rgba(0, 243, 255, 0.3);
       border-radius: 12px;
       padding: 6px 10px;
@@ -95,7 +100,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #8ea4c8;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .hud-value {
@@ -105,11 +110,6 @@
       text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
-    }
-
-    .hud-value.pink {
-      color: var(--neon-pink);
-      text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
     }
 
     .hud-subrow {
@@ -124,21 +124,19 @@
 
     .combo-pill {
       color: var(--neon-yellow);
-      text-shadow: 0 0 8px rgba(255, 230, 0, 0.5);
     }
 
     .wave-pill {
       color: var(--neon-green);
     }
 
-    /* Barlar (Kalkan & Dash Bekleme Süresi) */
     .bar-wrapper {
-      width: 118px;
+      width: 112px;
       height: 8px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 3px;
+      margin-top: 4px;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
@@ -159,57 +157,52 @@
       box-shadow: 0 0 8px #ff007f;
     }
 
-    /* Aktif Güçlendirme Rozeti */
     #powerupBadge {
       display: none;
       margin-top: 4px;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.5px;
       color: var(--neon-yellow);
-      text-shadow: 0 0 8px rgba(255, 230, 0, 0.7);
     }
 
-    /* Sağ Üst Mobil Dokunmatik Butonlar */
     .hud-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       pointer-events: auto;
       justify-content: flex-end;
     }
 
     .icon-btn {
-      background: rgba(10, 15, 32, 0.86);
+      background: rgba(10, 15, 32, 0.88);
       border: 1px solid rgba(0, 243, 255, 0.38);
       color: #fff;
-      min-width: 40px;
-      height: 40px;
-      padding: 0 10px;
-      border-radius: 11px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s ease, border-color 0.15s ease;
       backdrop-filter: blur(6px);
     }
 
     .icon-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
       border-color: var(--neon-cyan);
     }
 
     /* =========================================================================
-       MOBİL ALT KONTROLLER (SANAL JOYSTICK & BÜYÜK DASH BUTONU)
+       MOBİL ALT KONTROLLER (OYUNA GÖRE DEĞİŞİR)
        ========================================================================= */
     #mobileControls {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 0 calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 16px);
+      padding: 0 calc(var(--safe-right) + 14px) calc(var(--safe-bottom) + 12px) calc(var(--safe-left) + 14px);
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -217,12 +210,16 @@
       z-index: 12;
     }
 
+    #mobileControls.hidden {
+      display: none;
+    }
+
     #joystickZone {
-      width: 116px;
-      height: 116px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
-      background: rgba(0, 243, 255, 0.07);
-      border: 1.5px solid rgba(0, 243, 255, 0.25);
+      background: rgba(0, 243, 255, 0.08);
+      border: 1.5px solid rgba(0, 243, 255, 0.28);
       position: relative;
       pointer-events: auto;
       touch-action: none;
@@ -233,35 +230,32 @@
     }
 
     #joystickKnob {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, rgba(0, 243, 255, 0.8), rgba(0, 140, 255, 0.45));
+      background: radial-gradient(circle at 35% 35%, rgba(0, 243, 255, 0.85), rgba(0, 140, 255, 0.45));
       border: 2px solid #ffffff;
       box-shadow: 0 0 16px rgba(0, 243, 255, 0.65);
-      transform: translate(0px, 0px);
       pointer-events: none;
     }
 
     #mobileDashBtn {
       pointer-events: auto;
-      background: radial-gradient(circle at 30% 30%, rgba(255, 0, 127, 0.48), rgba(184, 41, 255, 0.35));
+      background: radial-gradient(circle at 30% 30%, rgba(255, 0, 127, 0.5), rgba(184, 41, 255, 0.38));
       border: 2.5px solid var(--neon-pink);
       color: #fff;
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 1px;
+      font-size: 12px;
+      letter-spacing: 0.8px;
       box-shadow: 0 0 22px rgba(255, 0, 127, 0.55);
-      backdrop-filter: blur(5px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
     #mobileDashBtn:active {
@@ -269,24 +263,51 @@
     }
 
     #mobileDashBtn.cooldown {
-      opacity: 0.45;
+      opacity: 0.42;
       border-color: #64748b;
       box-shadow: none;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      #joystickZone {
-        opacity: 0.45;
-      }
+    /* Sağa / Sola Hızlı Dokunmatik Butonlar (Runner & Jump için) */
+    #laneControls {
+      width: 100%;
+      display: none;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .steer-btn {
+      pointer-events: auto;
+      flex: 1;
+      max-width: 150px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(12, 20, 42, 0.72);
+      border: 2px solid rgba(0, 243, 255, 0.4);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.18);
+    }
+
+    .steer-btn:active {
+      transform: scale(0.94);
+      background: rgba(0, 243, 255, 0.22);
+      border-color: var(--neon-cyan);
     }
 
     /* =========================================================================
-       MOBİL KARAKTER SEÇİMİ, DURAKLATMA VE OYUN BİTTİ EKRANLARI
+       OVERLAY EKRANLARI (OYUN SEÇİM HUB + KARAKTER SEÇİMİ + PAUSE + GAMEOVER)
        ========================================================================= */
     .overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(12, 18, 40, 0.88) 0%, rgba(4, 6, 14, 0.97) 100%);
+      background: radial-gradient(circle at center, rgba(12, 18, 40, 0.9) 0%, rgba(4, 6, 14, 0.98) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -294,7 +315,7 @@
       padding: calc(var(--safe-top) + 10px) 12px calc(var(--safe-bottom) + 10px);
       backdrop-filter: blur(8px);
       overflow-y: auto;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
 
     .overlay.hidden {
@@ -303,7 +324,7 @@
     }
 
     .card {
-      max-width: 920px;
+      max-width: 960px;
       width: 100%;
       background: var(--panel-bg);
       border: 1px solid rgba(0, 243, 255, 0.35);
@@ -320,9 +341,9 @@
     }
 
     .game-title {
-      font-size: clamp(26px, 7vw, 44px);
+      font-size: clamp(24px, 6.5vw, 42px);
       font-weight: 900;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       background: linear-gradient(90deg, var(--neon-cyan), #ffffff, var(--neon-pink));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -337,37 +358,93 @@
       line-height: 1.4;
     }
 
-    /* Mobil Yatay Kaydırmalı veya Kompakt 3'lü Karakter Seçimi */
-    .pilot-grid {
+    /* 3'lü Kart Izgarası (Hem Oyun Seçimi Hem Karakter Seçimi) */
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    .pilot-card {
-      background: rgba(13, 20, 42, 0.92);
-      border: 1.5px solid rgba(255, 255, 255, 0.15);
+    .hub-game-card, .pilot-card {
+      background: rgba(13, 20, 42, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
-      padding: 14px 12px;
+      padding: 15px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       position: relative;
     }
 
-    .pilot-card:active {
+    .hub-game-card:hover, .pilot-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent, var(--neon-cyan));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .hub-game-card:active, .pilot-card:active {
       transform: scale(0.98);
-      border-color: var(--pilot-accent, var(--neon-cyan));
+      border-color: var(--card-accent, var(--neon-cyan));
+    }
+
+    .game-icon-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: rgba(5, 8, 18, 0.9);
+      border: 2px solid var(--card-accent, var(--neon-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 10px;
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.18);
+    }
+
+    .card-badge-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--card-accent, var(--neon-cyan));
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-main-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 11px;
+      color: #c2d2ee;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      min-height: 44px;
+    }
+
+    .record-chip {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--neon-yellow);
+      background: rgba(255, 230, 0, 0.08);
+      border: 1px solid rgba(255, 230, 0, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     .pilot-portrait-wrap {
-      width: 94px;
-      height: 94px;
+      width: 92px;
+      height: 92px;
       border-radius: 16px;
       background: rgba(5, 8, 18, 0.88);
-      border: 1.5px solid var(--pilot-accent, rgba(255, 255, 255, 0.2));
+      border: 1.5px solid var(--card-accent, rgba(255, 255, 255, 0.2));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -383,27 +460,12 @@
       display: block;
     }
 
-    .pilot-name {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #ffffff;
-    }
-
-    .pilot-role {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--pilot-accent, var(--neon-cyan));
-      margin-bottom: 8px;
-    }
-
     .stat-bars {
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 5px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       font-size: 10px;
       color: #b7c8e6;
     }
@@ -428,8 +490,8 @@
     }
 
     .stat-dot.active {
-      background: var(--pilot-accent, var(--neon-cyan));
-      box-shadow: 0 0 6px var(--pilot-accent, var(--neon-cyan));
+      background: var(--card-accent, var(--neon-cyan));
+      box-shadow: 0 0 6px var(--card-accent, var(--neon-cyan));
     }
 
     .pilot-perk {
@@ -440,14 +502,14 @@
       padding: 6px 8px;
       margin-bottom: 10px;
       width: 100%;
-      min-height: 36px;
+      min-height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
       line-height: 1.3;
     }
 
-    .pilot-actions {
+    .card-actions {
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -464,7 +526,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: #05070f;
-      background: var(--pilot-accent, var(--neon-cyan));
+      background: var(--card-accent, var(--neon-cyan));
       border: none;
       border-radius: 12px;
       cursor: pointer;
@@ -475,9 +537,28 @@
       border: 1px dashed rgba(255, 255, 255, 0.25);
       color: #9cb3d9;
       font-size: 11px;
-      min-height: 34px;
-      padding: 5px 8px;
+      min-height: 32px;
+      padding: 4px 8px;
       border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .top-back-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .mini-pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -498,25 +579,25 @@
 
     .primary-btn {
       width: 100%;
-      min-height: 48px;
-      padding: 12px 20px;
-      font-size: 15px;
+      min-height: 46px;
+      padding: 12px 18px;
+      font-size: 14px;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: #05070f;
       background: linear-gradient(90deg, var(--neon-cyan), #4dffb8);
       border: none;
       border-radius: 14px;
       cursor: pointer;
-      box-shadow: 0 0 22px rgba(0, 243, 255, 0.45);
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
     }
 
     .secondary-btn {
       width: 100%;
-      min-height: 44px;
-      padding: 11px 16px;
-      font-size: 13px;
+      min-height: 42px;
+      padding: 10px 14px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -525,7 +606,7 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 14px;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .stats-row {
@@ -552,9 +633,9 @@
       color: #fff;
     }
 
-    /* Telefon Dikey Modu: Kaydırılabilir Yatay Kart Şeridi (Tek Ekrana Tam Sığar) */
-    @media (max-width: 760px) {
-      .pilot-grid {
+    /* Telefon Dikey Modu: Kaydırılabilir Yatay Kart Şeridi */
+    @media (max-width: 780px) {
+      .cards-grid {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -562,12 +643,12 @@
         padding: 4px 6px 10px;
         scrollbar-width: none;
       }
-      .pilot-grid::-webkit-scrollbar {
+      .cards-grid::-webkit-scrollbar {
         display: none;
       }
-      .pilot-card {
-        flex: 0 0 76%;
-        max-width: 280px;
+      .hub-game-card, .pilot-card {
+        flex: 0 0 78%;
+        max-width: 285px;
         scroll-snap-align: center;
       }
     }
@@ -581,24 +662,27 @@
   <!-- GİZLİ YEREL GÖRSEL YÜKLEYİCİ -->
   <input type="file" id="customImageInput" accept="image/*" style="display: none;" />
 
-  <!-- ÜST GÖSTERGE PANELİ (MOBİL KOMPAKT HUD) -->
-  <div id="hud">
+  <!-- ÜST GÖSTERGE PANELİ (HUD) -->
+  <div id="hud" class="hidden">
     <div class="hud-group">
       <div class="hud-box">
         <div class="hud-label" id="activePilotLabel">YİĞİTHAN</div>
-        <div class="bar-wrapper">
-          <div id="shieldBar" class="bar-fill"></div>
+        <div id="driftBarsWrap">
+          <div class="bar-wrapper">
+            <div id="shieldBar" class="bar-fill"></div>
+          </div>
+          <div class="bar-wrapper" style="margin-top:5px;">
+            <div id="dashBar" class="bar-fill"></div>
+          </div>
         </div>
-        <div class="bar-wrapper" style="margin-top:5px;">
-          <div id="dashBar" class="bar-fill"></div>
-        </div>
-        <div id="powerupBadge">⚡ ÜÇLÜ LAZER</div>
+        <div id="extraStatusLabel" style="display:none; font-size:11px; font-weight:800; color:#00ff88; margin-top:3px;"></div>
+        <div id="powerupBadge">⚡ GÜÇ AKTİF</div>
       </div>
     </div>
 
     <div class="hud-group" style="align-items: center;">
       <div class="hud-box" style="text-align: center; min-width: 106px;">
-        <div class="hud-label">SKOR</div>
+        <div class="hud-label" id="scoreTitleLabel">SKOR</div>
         <div id="scoreDisplay" class="hud-value">0</div>
         <div class="hud-subrow">
           <span id="comboDisplay" class="combo-pill">x1</span>
@@ -609,6 +693,7 @@
 
     <div class="hud-group" style="align-items: flex-end;">
       <div class="hud-actions">
+        <button id="hubTopBtn" class="icon-btn" title="Oyun Seçimine Dön">🎮</button>
         <button id="changePilotTopBtn" class="icon-btn" title="Karakter Seç">👤</button>
         <button id="pauseBtn" class="icon-btn" title="Duraklat">⏸</button>
         <button id="muteBtn" class="icon-btn" title="Ses">🔊</button>
@@ -619,32 +704,60 @@
     </div>
   </div>
 
-  <!-- MOBİL ALT KONTROL ÇUBUĞU (SANAL JOYSTICK + DASH BUTONU) -->
-  <div id="mobileControls">
-    <div id="joystickZone" aria-label="Sanal Yön Kontrolü">
-      <div id="joystickKnob"></div>
+  <!-- MOBİL ALT KONTROL ÇUBUĞU -->
+  <div id="mobileControls" class="hidden">
+    <!-- Neon Drift Kontrolleri -->
+    <div id="driftControls" style="width:100%; display:flex; justify-content:space-between; align-items:flex-end;">
+      <div id="joystickZone" aria-label="Sanal Yön Kontrolü">
+        <div id="joystickKnob"></div>
+      </div>
+      <button id="mobileDashBtn" aria-label="Atılma (Dash)">
+        <span>⚡</span>
+        <span>DASH</span>
+      </button>
     </div>
-    <button id="mobileDashBtn" aria-label="Atılma (Dash)">
-      <span>⚡</span>
-      <span>DASH</span>
-    </button>
+
+    <!-- Neon Runner & Neon Jump Sol/Sağ Dokunmatik Butonları -->
+    <div id="laneControls">
+      <button id="leftSteerBtn" class="steer-btn" aria-label="Sola">◀</button>
+      <button id="rightSteerBtn" class="steer-btn" aria-label="Sağa">▶</button>
+    </div>
   </div>
 
-  <!-- KARAKTER SEÇİM EKRANI -->
-  <div id="startOverlay" class="overlay">
+  <!-- 1. EKRAN: ANA OYUN SEÇİM MERKEZİ ("NE OYNAMAK İSTİYORSUN?") -->
+  <div id="hubOverlay" class="overlay">
     <div class="card">
-      <div class="game-title">NEON DRIFT</div>
-      <p class="subtitle">Kartları kaydır, pilotunu seç ve başla! Ekranda parmağını kaydırarak veya sol alttaki joystick ile yön ver.</p>
+      <div class="game-title">NEON ARCADE</div>
+      <p class="subtitle">Ne oynamak istiyorsun? Bir oyun seç, ardından Yiğithan, Zeynep veya Yağız ile maceraya başla!</p>
 
-      <div class="pilot-grid" id="pilotGrid">
-        <!-- Kartlar JS ile oluşturulur -->
+      <div class="cards-grid" id="gameHubGrid">
+        <!-- Oyun kartları JS ile doldurulur -->
       </div>
 
       <div class="controls-strip">
-        <span><strong>Dokunmatik:</strong> Ekranda Sürükle / Sol Joystick</span>
-        <span><strong>Ateş:</strong> Otomatik</span>
-        <span><strong>Dash:</strong> Sağ Alt Buton</span>
-        <span><strong>Duraklat:</strong> P / Esc</span>
+        <span><strong>3 Farklı Oyun:</strong> Uzay Arenası • 3 Şeritli Koşu • Dikey Zıplama</span>
+        <span><strong>Ortak Kadro:</strong> Yiğithan • Zeynep • Yağız</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. EKRAN: ORTAK KARAKTER SEÇİM EKRANI -->
+  <div id="startOverlay" class="overlay hidden">
+    <div class="card">
+      <div class="top-back-row">
+        <button id="backToHubFromSelectBtn" class="mini-pill-btn">← OYUN DEĞİŞTİR</button>
+        <span id="selectedGameTag" class="mini-pill-btn" style="border-color: var(--neon-cyan); color: var(--neon-cyan);">OYUN: NEON DRIFT</span>
+      </div>
+
+      <div class="game-title" style="font-size: clamp(22px, 5.5vw, 34px);">PİLOTUNU SEÇ</div>
+      <p class="subtitle" id="selectGameInstruction">Kartları kaydır, karakterini seç ve oyuna başla!</p>
+
+      <div class="cards-grid" id="pilotGrid">
+        <!-- Karakter kartları JS ile oluşturulur -->
+      </div>
+
+      <div class="controls-strip" id="activeGameControlsHint">
+        <span><strong>Kontrol:</strong> Ekranda Sürükle veya Sol Joystick</span>
       </div>
     </div>
   </div>
@@ -652,17 +765,18 @@
   <!-- DURAKLATMA EKRANI -->
   <div id="pauseOverlay" class="overlay hidden">
     <div class="card compact">
-      <div class="game-title" style="font-size: 34px;">DURAKLATILDI</div>
+      <div class="game-title" style="font-size: 32px;">DURAKLATILDI</div>
       <p class="subtitle" id="pausePilotInfo">Aktif Pilot: Yiğithan</p>
       <button id="resumeBtn" class="primary-btn">DEVAM ET</button>
       <button id="pauseSelectBtn" class="secondary-btn">KARAKTER DEĞİŞTİR</button>
+      <button id="pauseHubBtn" class="secondary-btn">ANA OYUN MENÜSÜ</button>
     </div>
   </div>
 
   <!-- OYUN BİTTİ EKRANI -->
   <div id="gameOverOverlay" class="overlay hidden">
     <div class="card compact">
-      <div class="game-title" style="font-size: 36px;">SİSTEM ÇÖKTÜ</div>
+      <div class="game-title" style="font-size: 34px;">OYUN BİTTİ</div>
       <p class="subtitle" id="gameOverPilotInfo">Yiğithan görev dışı kaldı.</p>
 
       <div class="stats-row">
@@ -678,21 +792,36 @@
 
       <button id="restartBtn" class="primary-btn">TEKRAR OYNA</button>
       <button id="backToSelectBtn" class="secondary-btn">KARAKTER DEĞİŞTİR</button>
+      <button id="backToHubBtn" class="secondary-btn">BAŞKA OYUN SEÇ</button>
     </div>
   </div>
 
   <script>
     /**
      * =========================================================================
-     * NEON DRIFT - KARAKTER SEÇİMLİ TEK DOSYA OYUN MOTORU
-     * Pilotlar: Yiğithan, Zeynep, Yağız
+     * NEON ARCADE HUB - 3 OYUNLU TEK DOSYA MOBİL OYUN MERKEZİ
+     * Oyunlar:
+     * 1) NEON DRIFT  (Uzay / Arena Lazer & Dash Savaşı)
+     * 2) NEON RUNNER (3 Şeritli Sağa-Sola Kaydırmalı Sonsuz Koşu)
+     * 3) NEON JUMP   (Dikey Platform Tırmanışı & Trambolin Zıplama)
+     * Ortak Karakterler: Yiğithan, Zeynep, Yağız
      * =========================================================================
      */
 
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
 
+    const hudEl = document.getElementById('hud');
+    const mobileControlsEl = document.getElementById('mobileControls');
+    const driftControlsEl = document.getElementById('driftControls');
+    const laneControlsEl = document.getElementById('laneControls');
+    const leftSteerBtn = document.getElementById('leftSteerBtn');
+    const rightSteerBtn = document.getElementById('rightSteerBtn');
+
     const activePilotLabel = document.getElementById('activePilotLabel');
+    const driftBarsWrap = document.getElementById('driftBarsWrap');
+    const extraStatusLabel = document.getElementById('extraStatusLabel');
+    const scoreTitleLabel = document.getElementById('scoreTitleLabel');
     const scoreDisplay = document.getElementById('scoreDisplay');
     const comboDisplay = document.getElementById('comboDisplay');
     const waveDisplay = document.getElementById('waveDisplay');
@@ -701,6 +830,7 @@
     const dashBar = document.getElementById('dashBar');
     const powerupBadge = document.getElementById('powerupBadge');
 
+    const hubTopBtn = document.getElementById('hubTopBtn');
     const muteBtn = document.getElementById('muteBtn');
     const pauseBtn = document.getElementById('pauseBtn');
     const changePilotTopBtn = document.getElementById('changePilotTopBtn');
@@ -709,17 +839,26 @@
     const joystickKnob = document.getElementById('joystickKnob');
     const customImageInput = document.getElementById('customImageInput');
 
+    const hubOverlay = document.getElementById('hubOverlay');
+    const gameHubGrid = document.getElementById('gameHubGrid');
+    const backToHubFromSelectBtn = document.getElementById('backToHubFromSelectBtn');
+    const selectedGameTag = document.getElementById('selectedGameTag');
+    const selectGameInstruction = document.getElementById('selectGameInstruction');
+    const activeGameControlsHint = document.getElementById('activeGameControlsHint');
+
     const pilotGrid = document.getElementById('pilotGrid');
     const startOverlay = document.getElementById('startOverlay');
     const pauseOverlay = document.getElementById('pauseOverlay');
     const pausePilotInfo = document.getElementById('pausePilotInfo');
     const resumeBtn = document.getElementById('resumeBtn');
     const pauseSelectBtn = document.getElementById('pauseSelectBtn');
+    const pauseHubBtn = document.getElementById('pauseHubBtn');
 
     const gameOverOverlay = document.getElementById('gameOverOverlay');
     const gameOverPilotInfo = document.getElementById('gameOverPilotInfo');
     const restartBtn = document.getElementById('restartBtn');
     const backToSelectBtn = document.getElementById('backToSelectBtn');
+    const backToHubBtn = document.getElementById('backToHubBtn');
     const finalScoreEl = document.getElementById('finalScore');
     const finalHighScoreEl = document.getElementById('finalHighScore');
 
@@ -736,7 +875,7 @@
     resizeCanvas();
 
     // =========================================================================
-    // WEB AUDIO API SES SENTEZLEYİCİ (HARİCİ DOSYA YOK)
+    // WEB AUDIO API SES SENTEZLEYİCİ
     // =========================================================================
     const sound = {
       ctx: null,
@@ -744,9 +883,7 @@
       init() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            this.ctx = new AudioCtx();
-          }
+          if (AudioCtx) this.ctx = new AudioCtx();
         }
         if (this.ctx && this.ctx.state === 'suspended') {
           this.ctx.resume();
@@ -754,7 +891,7 @@
       },
       toggleMute() {
         this.muted = !this.muted;
-        muteBtn.textContent = this.muted ? '🔇 SES: KAPALI' : '🔊 SES: AÇIK';
+        muteBtn.textContent = this.muted ? '🔇' : '🔊';
       },
       playShoot() {
         if (this.muted || !this.ctx) return;
@@ -764,12 +901,42 @@
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(680, now);
         osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
-        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.setValueAtTime(0.05, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
         osc.stop(now + 0.08);
+      },
+      playJump(boost = false) {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(boost ? 320 : 240, now);
+        osc.frequency.exponentialRampToValueAtTime(boost ? 880 : 540, now + 0.14);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      },
+      playSwipe() {
+        if (this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.07);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
       },
       playDash() {
         if (this.muted || !this.ctx) return;
@@ -796,19 +963,15 @@
         for (let i = 0; i < bufferSize; i++) {
           data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
         }
-
         const noise = this.ctx.createBufferSource();
         noise.buffer = buffer;
-
         const filter = this.ctx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(big ? 420 : 800, now);
         filter.frequency.exponentialRampToValueAtTime(60, now + duration);
-
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(big ? 0.28 : 0.14, now);
+        gain.gain.setValueAtTime(big ? 0.26 : 0.14, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
         noise.connect(filter);
         filter.connect(gain);
         gain.connect(this.ctx.destination);
@@ -823,12 +986,12 @@
           const gain = this.ctx.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(f, now + i * 0.045);
-          gain.gain.setValueAtTime(0.09, now + i * 0.045);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.12);
+          gain.gain.setValueAtTime(0.08, now + i * 0.045);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.11);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(now + i * 0.045);
-          osc.stop(now + i * 0.045 + 0.12);
+          osc.stop(now + i * 0.045 + 0.11);
         });
       },
       playHit() {
@@ -849,7 +1012,58 @@
     };
 
     // =========================================================================
-    // KARAKTER TANIMLARI (YİĞİTHAN, ZEYNEP, YAĞIZ)
+    // 3 OYUN TANIMLARI (HUB KARTLARI)
+    // =========================================================================
+    const GAMES = {
+      drift: {
+        id: 'drift',
+        name: 'NEON DRIFT',
+        tag: 'ARENA SAVAŞI',
+        icon: '🚀',
+        accent: '#00f3ff',
+        desc: 'Neon fırtınasında lazerlerle düşman dalgalarını yok et, Dash ile sıyrıl ve güçlendirmeleri topla!',
+        hint: 'Parmağını ekranda sürükle veya sol joystick ile yön ver • Sağ alttan Dash at',
+        storageKey: 'neon_hub_record_drift'
+      },
+      runner: {
+        id: 'runner',
+        name: 'NEON RUNNER',
+        tag: '3 ŞERİTLİ KOŞU',
+        icon: '🏃',
+        accent: '#ff007f',
+        desc: 'Subway tarzı 3 şeritli neon pistte sağa-sola kaydırarak bariyerlerden kaç ve enerji kristallerini topla!',
+        hint: 'Ekranı sağa/sola kaydır (veya alt butonlara bas) • Engellere çarpmadan hızlan',
+        storageKey: 'neon_hub_record_runner'
+      },
+      jump: {
+        id: 'jump',
+        name: 'NEON JUMP',
+        tag: 'DİKEY TIRMANIŞ',
+        icon: '🦘',
+        accent: '#00ff88',
+        desc: 'Neon platformlardan zıplayarak gökyüzüne tırman! Trambolin yayları kap, kırılan tuzaklara dikkat et.',
+        hint: 'Parmağını sağa/sola kaydırarak platformlara bas • Otomatik zıplama aktif',
+        storageKey: 'neon_hub_record_jump'
+      }
+    };
+
+    let selectedGameId = 'drift';
+
+    function getHighScore(gameId) {
+      const g = GAMES[gameId] || GAMES.drift;
+      return parseInt(localStorage.getItem(g.storageKey) || '0', 10);
+    }
+
+    function setHighScore(gameId, val) {
+      const g = GAMES[gameId] || GAMES.drift;
+      const current = getHighScore(gameId);
+      if (val > current) {
+        localStorage.setItem(g.storageKey, String(val));
+      }
+    }
+
+    // =========================================================================
+    // ORTAK 3 KARAKTER TANIMI (YİĞİTHAN, ZEYNEP, YAĞIZ)
     // =========================================================================
     const PILOTS = {
       yigithan: {
@@ -857,8 +1071,12 @@
         name: 'YİĞİTHAN',
         role: 'ÇEVİK AKINCI',
         accent: '#00f3ff',
-        perkText: '🍭 Şekerli Hız Aurası • Yüksek hareket hızı & hızlı Dash dolumu',
         stats: { speed: 5, shield: 3, power: 4 },
+        perks: {
+          drift: '🍭 Yüksek hareket hızı & %22 daha hızlı Dash dolumu',
+          runner: '🍭 Şimşek Geçişi • Şerit değiştirme hızı %35 daha seri',
+          jump: '🍭 Akrobatik Zıplayış • Trambolin yaylarından %25 daha yükseğe fırlar'
+        },
         speedMult: 1.16,
         shieldMult: 0.92,
         fireRateMult: 0.92,
@@ -870,8 +1088,12 @@
         name: 'ZEYNEP',
         role: 'KALKAN MUHAFIZI',
         accent: '#ff66cc',
-        perkText: '🧸 Peluş Koruma Kalkanı • +35 Maks Kalkan & daha uzun dokunulmazlık',
         stats: { speed: 4, shield: 5, power: 3 },
+        perks: {
+          drift: '🧸 +35 Maksimum Kalkan & hasar sonrası uzun dokunulmazlık',
+          runner: '🧸 Peluş Kalkanı • Oyuna +1 ekstra çarpışma kalkanı ile başlar',
+          jump: '🧸 Kurtarma Balonu • Boşluğa düşersen 1 kez otomatik yukarı fırlar'
+        },
         speedMult: 1.0,
         shieldMult: 1.35,
         fireRateMult: 1.0,
@@ -883,8 +1105,12 @@
         name: 'YAĞIZ',
         role: 'YILDIZ TOPÇUSU',
         accent: '#ffae00',
-        perkText: '⭐ Yıldız Gücü • Daha sık lazer atışı & güçlü enerji patlamaları',
         stats: { speed: 3, shield: 4, power: 5 },
+        perks: {
+          drift: '⭐ %24 daha seri lazer atışı & yüksek ateş gücü',
+          runner: '⭐ Yıldız Mıknatısı • Yakındaki kristalleri çeker & 2x kristal puanı',
+          jump: '⭐ Yıldız Avcısı • Yıldızlardan 2x puan kazanır & geniş platform tutuşu'
+        },
         speedMult: 0.96,
         shieldMult: 1.12,
         fireRateMult: 0.76,
@@ -897,7 +1123,7 @@
     let pendingUploadPilotId = null;
 
     // =========================================================================
-    // KARAKTER ÇİZİM FONKSİYONLARI (KART PORTRESİ + OYUN İÇİ KARAKTER)
+    // KARAKTER ÇİZİM FONKSİYONU (TÜM OYUNLARDA ORTAK)
     // =========================================================================
     function drawCharacterArtwork(c, pilotId, opts = {}) {
       const {
@@ -941,7 +1167,6 @@
       }
 
       const bob = Math.sin(time * 7) * 1.6;
-
       c.save();
       c.translate(0, bob);
 
@@ -953,8 +1178,6 @@
           c.arc(0, 0, 28, 0, Math.PI * 2);
           c.stroke();
         }
-
-        // Ayakkabılar
         c.fillStyle = '#243044';
         c.beginPath();
         c.roundRect(-14, 15, 10, 7, 3);
@@ -964,13 +1187,11 @@
         c.fillRect(-13, 19, 8, 2);
         c.fillRect(5, 19, 8, 2);
 
-        // Koyu şort
         c.fillStyle = '#252c3a';
         c.beginPath();
         c.roundRect(-12, 7, 24, 10, 4);
         c.fill();
 
-        // Çizgili tişört
         c.fillStyle = '#f4f7fb';
         c.beginPath();
         c.roundRect(-14, -7, 28, 16, 6);
@@ -989,14 +1210,12 @@
         c.lineTo(13, 3);
         c.stroke();
 
-        // Kollar
         c.fillStyle = '#b97a56';
         c.beginPath();
         c.roundRect(-19, -5, 6, 13, 3);
         c.roundRect(13, -5, 6, 13, 3);
         c.fill();
 
-        // Yeşil lolipop
         c.strokeStyle = '#e2e8f0';
         c.lineWidth = 2;
         c.beginPath();
@@ -1011,13 +1230,11 @@
         c.lineWidth = 1.5;
         c.stroke();
 
-        // Kafa
         c.fillStyle = '#b97a56';
         c.beginPath();
         c.arc(0, -18, 12.5, 0, Math.PI * 2);
         c.fill();
 
-        // Gözler & gülümseme
         c.fillStyle = '#1e1b18';
         c.beginPath();
         c.arc(-4.5, -18, 2.1, 0, Math.PI * 2);
@@ -1029,7 +1246,6 @@
         c.arc(0, -14, 4, 0.15 * Math.PI, 0.85 * Math.PI);
         c.stroke();
 
-        // Koyu saç
         c.fillStyle = '#2b1b12';
         c.beginPath();
         c.arc(0, -21, 13.2, Math.PI * 0.95, Math.PI * 2.05);
@@ -1047,21 +1263,17 @@
           c.arc(0, 0, 28, 0, Math.PI * 2);
           c.stroke();
         }
-
-        // Pembe ayakkabılar
         c.fillStyle = '#f472b6';
         c.beginPath();
         c.roundRect(-13, 15, 9.5, 7, 3);
         c.roundRect(3.5, 15, 9.5, 7, 3);
         c.fill();
 
-        // Mor pantolon
         c.fillStyle = '#9b87f5';
         c.beginPath();
         c.roundRect(-11.5, 6, 23, 11, 4);
         c.fill();
 
-        // Lila çizgili üst
         c.fillStyle = '#f3e8ff';
         c.beginPath();
         c.roundRect(-13.5, -7, 27, 15, 6);
@@ -1075,7 +1287,6 @@
           c.stroke();
         });
 
-        // Ayıcık motifi
         c.fillStyle = '#b47b44';
         c.beginPath();
         c.arc(0, 0.5, 4.2, 0, Math.PI * 2);
@@ -1083,20 +1294,17 @@
         c.arc(3.5, -2.8, 1.8, 0, Math.PI * 2);
         c.fill();
 
-        // Kollar
         c.fillStyle = '#e7b28e';
         c.beginPath();
         c.roundRect(-18.5, -5, 5.5, 12, 3);
         c.roundRect(13, -5, 5.5, 12, 3);
         c.fill();
 
-        // Kafa
         c.fillStyle = '#e7b28e';
         c.beginPath();
         c.arc(0, -18, 12.2, 0, Math.PI * 2);
         c.fill();
 
-        // Kahverengi saçlar
         c.fillStyle = '#5c3a28';
         c.beginPath();
         c.arc(0, -20, 13.5, Math.PI * 0.85, Math.PI * 2.15);
@@ -1109,14 +1317,12 @@
         c.closePath();
         c.fill();
 
-        // Sarı saç tokaları
         c.fillStyle = '#facc15';
         c.beginPath();
         c.roundRect(-10.5, -25, 5, 2.5, 1);
         c.roundRect(5.5, -25, 5, 2.5, 1);
         c.fill();
 
-        // Gözler & gülümseme
         c.fillStyle = '#2b1810';
         c.beginPath();
         c.arc(-4.3, -17.5, 2.1, 0, Math.PI * 2);
@@ -1135,40 +1341,33 @@
           c.arc(0, 0, 28, 0, Math.PI * 2);
           c.stroke();
         }
-
-        // Patik-ayakkabılar
         c.fillStyle = '#93c5fd';
         c.beginPath();
         c.roundRect(-13, 15, 10, 7, 3);
         c.roundRect(3, 15, 10, 7, 3);
         c.fill();
 
-        // Bej eşofman altı
         c.fillStyle = '#dfd0b8';
         c.beginPath();
         c.roundRect(-12, 6, 24, 11, 4);
         c.fill();
 
-        // Bej eşofman üstü
         c.fillStyle = '#e7d9c1';
         c.beginPath();
         c.roundRect(-14, -7, 28, 15, 6);
         c.fill();
 
-        // Lacivert yazı şeridi
         c.fillStyle = '#1e3a8a';
         c.fillRect(-9, -3, 18, 4);
         c.fillStyle = '#ffae00';
         c.fillRect(-6, 2, 12, 2);
 
-        // Kollar
         c.fillStyle = '#e7d9c1';
         c.beginPath();
         c.roundRect(-19, -5, 6, 12, 3);
         c.roundRect(13, -5, 6, 12, 3);
         c.fill();
 
-        // Turuncu yıldız
         c.fillStyle = '#ff7b00';
         c.beginPath();
         const sx = 22;
@@ -1184,13 +1383,11 @@
         c.closePath();
         c.fill();
 
-        // Kafa
         c.fillStyle = '#f0be9b';
         c.beginPath();
         c.arc(0, -18, 12.2, 0, Math.PI * 2);
         c.fill();
 
-        // Gözler & gülümseme
         c.fillStyle = '#241710';
         c.beginPath();
         c.arc(-4.3, -18, 2.1, 0, Math.PI * 2);
@@ -1202,7 +1399,6 @@
         c.arc(0, -14, 3.2, 0.2 * Math.PI, 0.8 * Math.PI);
         c.stroke();
 
-        // Kumral saç ve tepe tutamı
         c.fillStyle = '#9c6b43';
         c.beginPath();
         c.arc(0, -21, 12.5, Math.PI * 0.95, Math.PI * 2.05);
@@ -1219,15 +1415,73 @@
     }
 
     // =========================================================================
-    // KARAKTER SEÇİM KARTLARINI OLUŞTURMA VE GÜNCELLEME
+    // 1. EKRAN (OYUN SEÇİM HUB) & 2. EKRAN (KARAKTER SEÇİMİ) RENDER
     // =========================================================================
+    function renderGameHubCards() {
+      gameHubGrid.innerHTML = '';
+
+      Object.values(GAMES).forEach(game => {
+        const card = document.createElement('div');
+        card.className = 'hub-game-card';
+        card.style.setProperty('--card-accent', game.accent);
+
+        const iconBadge = document.createElement('div');
+        iconBadge.className = 'game-icon-badge';
+        iconBadge.textContent = game.icon;
+
+        const tagEl = document.createElement('div');
+        tagEl.className = 'card-badge-tag';
+        tagEl.textContent = game.tag;
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'card-main-title';
+        titleEl.textContent = game.name;
+
+        const descEl = document.createElement('div');
+        descEl.className = 'card-desc';
+        descEl.textContent = game.desc;
+
+        const recordEl = document.createElement('div');
+        recordEl.className = 'record-chip';
+        recordEl.textContent = `REKOR: ${getHighScore(game.id)}`;
+
+        const actionsEl = document.createElement('div');
+        actionsEl.className = 'card-actions';
+
+        const playBtn = document.createElement('button');
+        playBtn.className = 'select-btn';
+        playBtn.textContent = 'OYUNU SEÇ';
+        playBtn.addEventListener('click', () => {
+          sound.init();
+          selectedGameId = game.id;
+          openCharacterSelect();
+        });
+
+        actionsEl.appendChild(playBtn);
+        card.appendChild(iconBadge);
+        card.appendChild(tagEl);
+        card.appendChild(titleEl);
+        card.appendChild(descEl);
+        card.appendChild(recordEl);
+        card.appendChild(actionsEl);
+
+        gameHubGrid.appendChild(card);
+      });
+    }
+
     function renderPilotCards() {
       pilotGrid.innerHTML = '';
+      const activeGame = GAMES[selectedGameId] || GAMES.drift;
+      selectedGameTag.textContent = `OYUN: ${activeGame.name}`;
+      selectedGameTag.style.borderColor = activeGame.accent;
+      selectedGameTag.style.color = activeGame.accent;
+      selectGameInstruction.textContent = `${activeGame.name} için karakterini seç!`;
+      activeGameControlsHint.innerHTML = `<span><strong>Nasıl Oynanır:</strong> ${activeGame.hint}</span>`;
 
       Object.values(PILOTS).forEach(pilot => {
         const card = document.createElement('div');
         card.className = 'pilot-card';
-        card.style.setProperty('--pilot-accent', pilot.accent);
+        card.style.setProperty('--card-accent', pilot.accent);
 
         const portraitWrap = document.createElement('div');
         portraitWrap.className = 'pilot-portrait-wrap';
@@ -1247,11 +1501,11 @@
         }
 
         const nameEl = document.createElement('div');
-        nameEl.className = 'pilot-name';
+        nameEl.className = 'card-main-title';
         nameEl.textContent = pilot.name;
 
         const roleEl = document.createElement('div');
-        roleEl.className = 'pilot-role';
+        roleEl.className = 'card-badge-tag';
         roleEl.textContent = pilot.role;
 
         const statsEl = document.createElement('div');
@@ -1259,8 +1513,8 @@
 
         const statLabels = [
           ['HIZ', pilot.stats.speed],
-          ['KALKAN', pilot.stats.shield],
-          ['ATEŞ GÜCÜ', pilot.stats.power]
+          ['SAVUNMA', pilot.stats.shield],
+          ['GÜÇ', pilot.stats.power]
         ];
 
         statLabels.forEach(([label, val]) => {
@@ -1285,17 +1539,17 @@
 
         const perkEl = document.createElement('div');
         perkEl.className = 'pilot-perk';
-        perkEl.textContent = pilot.perkText;
+        perkEl.textContent = pilot.perks[selectedGameId] || pilot.perks.drift;
 
         const actionsEl = document.createElement('div');
-        actionsEl.className = 'pilot-actions';
+        actionsEl.className = 'card-actions';
 
         const selectBtn = document.createElement('button');
         selectBtn.className = 'select-btn';
-        selectBtn.textContent = `${pilot.name}'İ SEÇ VE BAŞLA`;
+        selectBtn.textContent = `${pilot.name} İLE BAŞLA`;
         selectBtn.addEventListener('click', () => {
           selectedPilotId = pilot.id;
-          resetGame();
+          startSelectedGame();
         });
 
         const uploadBtn = document.createElement('button');
@@ -1339,16 +1593,10 @@
       reader.readAsDataURL(file);
     });
 
-    renderPilotCards();
-
     // =========================================================================
-    // OYUN DURUMU VE DEĞİŞKENLER
+    // ORTAK OYUN DURUMU DEĞİŞKENLERİ
     // =========================================================================
-    const STORAGE_KEY = 'neon_drift_highscore_v2';
-    let highScore = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
-    highScoreDisplay.textContent = highScore;
-
-    let gameState = 'SELECT'; // 'SELECT' | 'PLAYING' | 'PAUSED' | 'GAMEOVER'
+    let gameState = 'HUB'; // 'HUB' | 'SELECT' | 'PLAYING' | 'PAUSED' | 'GAMEOVER'
     let score = 0;
     let combo = 1;
     let comboTimer = 0;
@@ -1362,7 +1610,10 @@
     const pointer = {
       active: false,
       x: width / 2,
-      y: height * 0.72
+      y: height * 0.72,
+      startX: 0,
+      startY: 0,
+      swiped: false
     };
 
     const joystick = {
@@ -1374,38 +1625,11 @@
     };
 
     let stars = [];
-    let bullets = [];
-    let enemies = [];
     let particles = [];
-    let powerups = [];
-    let playerTrail = [];
 
-    const player = {
-      x: width / 2,
-      y: height * 0.78,
-      tilt: 0,
-      radius: 18,
-      baseSpeed: 440,
-      maxShield: 100,
-      shield: 100,
-      fireCooldown: 0,
-      baseFireRate: 0.16,
-      dashCooldown: 0,
-      dashMaxCooldown: 2.2,
-      dashTimer: 0,
-      invulnTimer: 0,
-      weaponType: 'NORMAL',
-      weaponTimer: 0
-    };
-
-    let enemySpawnTimer = 0;
-
-    // =========================================================================
-    // ARKA PLAN YILDIZLARI
-    // =========================================================================
     function initStars() {
       stars = [];
-      const count = Math.min(130, Math.floor((width * height) / 9000));
+      const count = Math.min(120, Math.floor((width * height) / 9500));
       for (let i = 0; i < count; i++) {
         stars.push({
           x: Math.random() * width,
@@ -1419,9 +1643,6 @@
     }
     initStars();
 
-    // =========================================================================
-    // YARDIMCI FONKSİYONLAR (EFEKT, ATIŞ, DÜŞMAN, GÜÇLENDİRME)
-    // =========================================================================
     function spawnParticles(x, y, color, count = 14, speedMult = 1) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
@@ -1443,8 +1664,57 @@
       screenShake = Math.max(screenShake, amount);
     }
 
+    // =========================================================================
+    // OYUN 1: NEON DRIFT VERİLERİ VE MANTIĞI
+    // =========================================================================
+    let bullets = [];
+    let enemies = [];
+    let powerups = [];
+    let playerTrail = [];
+    let enemySpawnTimer = 0;
+
+    const player = {
+      x: width / 2,
+      y: height * 0.72,
+      tilt: 0,
+      radius: 18,
+      baseSpeed: 440,
+      maxShield: 100,
+      shield: 100,
+      fireCooldown: 0,
+      baseFireRate: 0.16,
+      dashCooldown: 0,
+      dashMaxCooldown: 2.2,
+      dashTimer: 0,
+      invulnTimer: 0,
+      weaponType: 'NORMAL',
+      weaponTimer: 0
+    };
+
+    function initDriftGame() {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+      bullets = [];
+      enemies = [];
+      powerups = [];
+      playerTrail = [];
+      enemySpawnTimer = 0.45;
+
+      player.maxShield = Math.round(100 * pilot.shieldMult);
+      player.shield = player.maxShield;
+      player.dashMaxCooldown = Number((2.2 * pilot.dashCooldownMult).toFixed(2));
+      player.x = width / 2;
+      player.y = height * 0.72;
+      player.tilt = 0;
+      player.fireCooldown = 0;
+      player.dashCooldown = 0;
+      player.dashTimer = 0;
+      player.invulnTimer = 1.0;
+      player.weaponType = 'NORMAL';
+      player.weaponTimer = 0;
+    }
+
     function triggerDash() {
-      if (gameState !== 'PLAYING') return;
+      if (gameState !== 'PLAYING' || selectedGameId !== 'drift') return;
       if (player.dashCooldown <= 0) {
         player.dashTimer = 0.22;
         player.invulnTimer = 0.34;
@@ -1497,7 +1767,6 @@
           vy: (135 + Math.random() * 65) * (1 + difficulty * 0.08),
           radius: 17,
           hp: 1 + Math.floor(difficulty / 4),
-          maxHp: 1 + Math.floor(difficulty / 4),
           color: '#ff007f',
           points: 100,
           angle: 0
@@ -1512,7 +1781,6 @@
           vy: (185 + Math.random() * 55) * (1 + difficulty * 0.07),
           radius: 15,
           hp: 1,
-          maxHp: 1,
           color: '#ff9900',
           points: 130,
           angle: 0
@@ -1526,7 +1794,6 @@
           vy: (95 + Math.random() * 35) * (1 + difficulty * 0.05),
           radius: 25,
           hp: 3 + Math.floor(difficulty / 3),
-          maxHp: 3 + Math.floor(difficulty / 3),
           color: '#b829ff',
           points: 220,
           angle: 0
@@ -1538,161 +1805,18 @@
       if (Math.random() > 0.16) return;
       const types = ['TRIPLE', 'RAPID', 'SHIELD'];
       const type = types[Math.floor(Math.random() * types.length)];
-      const colors = {
-        TRIPLE: '#ffe600',
-        RAPID: '#ff007f',
-        SHIELD: '#00ff88'
-      };
-      powerups.push({
-        x,
-        y,
-        vy: 130,
-        radius: 14,
-        type,
-        color: colors[type],
-        pulse: 0
-      });
+      const colors = { TRIPLE: '#ffe600', RAPID: '#ff007f', SHIELD: '#00ff88' };
+      powerups.push({ x, y, vy: 130, radius: 14, type, color: colors[type], pulse: 0 });
     }
 
-    // =========================================================================
-    // OYUN BAŞLATMA, DURAKLATMA VE BİTİRME
-    // =========================================================================
-    function applyPilotStats() {
-      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
-      player.maxShield = Math.round(100 * pilot.shieldMult);
-      player.shield = player.maxShield;
-      player.dashMaxCooldown = Number((2.2 * pilot.dashCooldownMult).toFixed(2));
-      activePilotLabel.textContent = `${pilot.name}`;
-    }
-
-    function resetGame() {
-      sound.init();
-      score = 0;
-      combo = 1;
-      comboTimer = 0;
-      wave = 1;
-      difficulty = 1;
-      screenShake = 0;
-      enemySpawnTimer = 0.45;
-
-      bullets = [];
-      enemies = [];
-      particles = [];
-      powerups = [];
-      playerTrail = [];
-
-      applyPilotStats();
-
-      player.x = width / 2;
-      player.y = height * 0.72;
-      player.tilt = 0;
-      player.fireCooldown = 0;
-      player.dashCooldown = 0;
-      player.dashTimer = 0;
-      player.invulnTimer = 1.0;
-      player.weaponType = 'NORMAL';
-      player.weaponTimer = 0;
-
-      pointer.active = false;
-      pointer.x = player.x;
-      pointer.y = player.y;
-      resetJoystick();
-
-      pauseBtn.textContent = '⏸';
-      updateHUD();
-
-      gameState = 'PLAYING';
-      startOverlay.classList.add('hidden');
-      pauseOverlay.classList.add('hidden');
-      gameOverOverlay.classList.add('hidden');
-    }
-
-    function openCharacterSelect() {
-      gameState = 'SELECT';
-      pauseBtn.textContent = '⏸';
-      resetJoystick();
-      renderPilotCards();
-      startOverlay.classList.remove('hidden');
-      pauseOverlay.classList.add('hidden');
-      gameOverOverlay.classList.add('hidden');
-    }
-
-    function togglePause() {
-      if (gameState === 'PLAYING') {
-        gameState = 'PAUSED';
-        const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
-        pausePilotInfo.textContent = `Aktif Pilot: ${pilot.name} • Skor: ${score}`;
-        pauseBtn.textContent = '▶';
-        pauseOverlay.classList.remove('hidden');
-      } else if (gameState === 'PAUSED') {
-        gameState = 'PLAYING';
-        pauseBtn.textContent = '⏸';
-        pauseOverlay.classList.add('hidden');
-      }
-    }
-
-    function endGame() {
-      gameState = 'GAMEOVER';
-      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
-      gameOverPilotInfo.textContent = `${pilot.name} neon fırtınasında görev dışı kaldı.`;
-
-      sound.playExplosion(true);
-      triggerShake(18);
-      spawnParticles(player.x, player.y, pilot.accent, 40, 1.5);
-      spawnParticles(player.x, player.y, '#ff007f', 30, 1.3);
-
-      if (score > highScore) {
-        highScore = score;
-        localStorage.setItem(STORAGE_KEY, String(highScore));
-        highScoreDisplay.textContent = highScore;
-      }
-
-      finalScoreEl.textContent = score;
-      finalHighScoreEl.textContent = highScore;
-      gameOverOverlay.classList.remove('hidden');
-    }
-
-    // =========================================================================
-    // ANA GÜNCELLEME DÖNGÜSÜ (60 FPS DELTA-TIME)
-    // =========================================================================
-    function update(dt) {
-      elapsedTime += dt;
-
-      stars.forEach(s => {
-        s.y += s.speed * dt * (gameState === 'PLAYING' ? 1 + difficulty * 0.08 : 0.55);
-        if (s.y > height) {
-          s.y = -4;
-          s.x = Math.random() * width;
-        }
-      });
-
-      if (screenShake > 0) {
-        screenShake = Math.max(0, screenShake - dt * 45);
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.vx *= 0.96;
-        p.vy *= 0.96;
-        p.life -= dt;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-        }
-      }
-
-      if (gameState !== 'PLAYING') return;
-
+    function updateDrift(dt) {
       const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
       difficulty = 1 + score / 2400;
       wave = Math.max(1, Math.floor(1 + score / 1200));
 
       if (combo > 1) {
         comboTimer -= dt;
-        if (comboTimer <= 0) {
-          combo = 1;
-        }
+        if (comboTimer <= 0) combo = 1;
       }
 
       if (player.dashCooldown > 0) player.dashCooldown = Math.max(0, player.dashCooldown - dt);
@@ -1702,9 +1826,7 @@
 
       if (player.weaponTimer > 0) {
         player.weaponTimer -= dt;
-        if (player.weaponTimer <= 0) {
-          player.weaponType = 'NORMAL';
-        }
+        if (player.weaponTimer <= 0) player.weaponType = 'NORMAL';
       }
 
       const prevX = player.x;
@@ -1771,9 +1893,7 @@
         const b = bullets[i];
         b.x += b.vx * dt;
         b.y += b.vy * dt;
-        if (b.y < -20 || b.x < -20 || b.x > width + 20) {
-          bullets.splice(i, 1);
-        }
+        if (b.y < -20 || b.x < -20 || b.x > width + 20) bullets.splice(i, 1);
       }
 
       enemySpawnTimer -= dt;
@@ -1790,9 +1910,7 @@
           const dx = player.x - e.x;
           e.vx = Math.max(-130, Math.min(130, dx * 1.4));
         } else if (e.type === 'DASHER') {
-          if (e.x <= e.radius + 10 || e.x >= width - e.radius - 10) {
-            e.vx *= -1;
-          }
+          if (e.x <= e.radius + 10 || e.x >= width - e.radius - 10) e.vx *= -1;
         }
 
         e.x += e.vx * dt;
@@ -1806,8 +1924,7 @@
         let enemyDestroyed = false;
         for (let j = bullets.length - 1; j >= 0; j--) {
           const b = bullets[j];
-          const dist = Math.hypot(e.x - b.x, e.y - b.y);
-          if (dist < e.radius + b.radius) {
+          if (Math.hypot(e.x - b.x, e.y - b.y) < e.radius + b.radius) {
             bullets.splice(j, 1);
             e.hp -= 1;
             spawnParticles(b.x, b.y, e.color, 5, 0.6);
@@ -1817,7 +1934,6 @@
               score += Math.round(e.points * combo);
               combo = Math.min(8, combo + 1);
               comboTimer = 2.6;
-
               sound.playExplosion(e.type === 'SPLITTER');
               triggerShake(e.type === 'SPLITTER' ? 8 : 4);
               spawnParticles(e.x, e.y, e.color, e.type === 'SPLITTER' ? 24 : 14, 1.1);
@@ -1833,7 +1949,6 @@
                     vy: 175 + difficulty * 15,
                     radius: 12,
                     hp: 1,
-                    maxHp: 1,
                     color: '#d966ff',
                     points: 80,
                     angle: 0
@@ -1850,8 +1965,7 @@
           continue;
         }
 
-        const playerDist = Math.hypot(e.x - player.x, e.y - player.y);
-        if (playerDist < e.radius + player.radius - 2) {
+        if (Math.hypot(e.x - player.x, e.y - player.y) < e.radius + player.radius - 2) {
           if (player.invulnTimer <= 0) {
             player.shield -= 28;
             combo = 1;
@@ -1870,7 +1984,7 @@
           if (player.shield <= 0) {
             player.shield = 0;
             updateHUD();
-            endGame();
+            endGame(`${pilot.name} neon fırtınasında görev dışı kaldı.`);
             return;
           }
         }
@@ -1880,17 +1994,13 @@
         const p = powerups[i];
         p.y += p.vy * dt;
         p.pulse += dt * 6;
-
         if (p.y > height + 30) {
           powerups.splice(i, 1);
           continue;
         }
-
-        const dist = Math.hypot(p.x - player.x, p.y - player.y);
-        if (dist < p.radius + player.radius + 6) {
+        if (Math.hypot(p.x - player.x, p.y - player.y) < p.radius + player.radius + 6) {
           sound.playPowerup();
           spawnParticles(p.x, p.y, p.color, 18, 1);
-
           if (p.type === 'SHIELD') {
             player.shield = Math.min(player.maxShield, player.shield + 35);
           } else {
@@ -1901,57 +2011,10 @@
           powerups.splice(i, 1);
         }
       }
-
-      updateHUD();
     }
 
-    // =========================================================================
-    // HUD GÜNCELLEME
-    // =========================================================================
-    function updateHUD() {
-      scoreDisplay.textContent = score;
-      comboDisplay.textContent = `x${combo}`;
-      waveDisplay.textContent = `D${wave}`;
-
-      if (score > highScore) {
-        highScoreDisplay.textContent = score;
-      }
-
-      const shieldPct = Math.max(0, (player.shield / player.maxShield) * 100);
-      shieldBar.style.width = `${shieldPct}%`;
-
-      const dashReadyPct = Math.max(0, Math.min(100, (1 - player.dashCooldown / player.dashMaxCooldown) * 100));
-      dashBar.style.width = `${dashReadyPct}%`;
-
-      if (dashReadyPct >= 100) {
-        mobileDashBtn.classList.remove('cooldown');
-      } else {
-        mobileDashBtn.classList.add('cooldown');
-      }
-
-      if (player.weaponType !== 'NORMAL' && player.weaponTimer > 0) {
-        powerupBadge.style.display = 'block';
-        const label = player.weaponType === 'TRIPLE' ? '⚡ ÜÇLÜ' : '🔥 SERİ';
-        powerupBadge.textContent = `${label} ${player.weaponTimer.toFixed(1)}s`;
-      } else {
-        powerupBadge.style.display = 'none';
-      }
-    }
-
-    // =========================================================================
-    // ÇİZİM (RENDER) FONKSİYONU
-    // =========================================================================
-    function draw() {
-      ctx.save();
-
-      if (screenShake > 0) {
-        const sx = (Math.random() - 0.5) * screenShake;
-        const sy = (Math.random() - 0.5) * screenShake;
-        ctx.translate(sx, sy);
-      }
-
-      ctx.fillStyle = '#05070f';
-      ctx.fillRect(0, 0, width, height);
+    function drawDrift() {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
 
       ctx.strokeStyle = 'rgba(0, 243, 255, 0.04)';
       ctx.lineWidth = 1;
@@ -1970,18 +2033,10 @@
         ctx.stroke();
       }
 
-      stars.forEach(s => {
-        ctx.globalAlpha = s.alpha;
-        ctx.fillStyle = s.color;
-        ctx.fillRect(s.x, s.y, s.size, s.size);
-      });
-      ctx.globalAlpha = 1;
-
       playerTrail.forEach(t => {
         const alpha = (t.life / 0.2) * 0.35;
         ctx.save();
         ctx.translate(t.x, t.y);
-        ctx.rotate(t.tilt);
         ctx.globalAlpha = alpha;
         ctx.fillStyle = t.dash ? '#b829ff' : t.color;
         ctx.beginPath();
@@ -2000,7 +2055,6 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.stroke();
-
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 11px sans-serif';
         ctx.textAlign = 'center';
@@ -2029,7 +2083,6 @@
         ctx.strokeStyle = e.color;
         ctx.fillStyle = 'rgba(10, 12, 24, 0.85)';
         ctx.lineWidth = 2.5;
-
         if (e.type === 'CHASER') {
           ctx.beginPath();
           ctx.moveTo(0, e.radius);
@@ -2064,19 +2117,13 @@
           ctx.fill();
           ctx.stroke();
         }
-
         ctx.restore();
       });
 
-      // Seçili Karakteri Sahne Üzerinde Çiz
-      if (gameState !== 'GAMEOVER' && gameState !== 'SELECT') {
-        const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+      if (gameState !== 'GAMEOVER') {
         ctx.save();
         ctx.translate(player.x, player.y);
-
-        ctx.strokeStyle = player.invulnTimer > 0
-          ? (player.dashTimer > 0 ? '#b829ff' : '#00ff88')
-          : pilot.accent;
+        ctx.strokeStyle = player.invulnTimer > 0 ? (player.dashTimer > 0 ? '#b829ff' : '#00ff88') : pilot.accent;
         ctx.lineWidth = player.invulnTimer > 0 ? 2.5 : 1.5;
         ctx.globalAlpha = player.invulnTimer > 0 ? 0.9 : 0.45;
         ctx.beginPath();
@@ -2088,11 +2135,758 @@
           tilt: player.tilt,
           dash: player.dashTimer > 0,
           time: elapsedTime,
-          scale: 1.05,
-          portrait: false
+          scale: 1.05
         });
-
         ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // OYUN 2: NEON RUNNER (3 ŞERİTLİ SUBWAY TARZI SONSUZ KOŞU)
+    // =========================================================================
+    const runner = {
+      lane: 1, // 0: Sol, 1: Orta, 2: Sağ
+      x: width / 2,
+      y: height * 0.74,
+      speed: 360,
+      distance: 0,
+      gems: 0,
+      shieldCharges: 0,
+      invulnTimer: 0,
+      spawnTimer: 0,
+      roadOffset: 0,
+      obstacles: [],
+      pickups: []
+    };
+
+    function getRunnerLaneX(laneIndex) {
+      const roadW = Math.min(width * 0.88, 390);
+      const leftEdge = (width - roadW) / 2;
+      const laneW = roadW / 3;
+      return leftEdge + laneW * (laneIndex + 0.5);
+    }
+
+    function initRunnerGame() {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+      runner.lane = 1;
+      runner.x = getRunnerLaneX(1);
+      runner.y = height * 0.74;
+      runner.speed = 350;
+      runner.distance = 0;
+      runner.gems = 0;
+      runner.shieldCharges = pilot.id === 'zeynep' ? 1 : 0;
+      runner.invulnTimer = 0;
+      runner.spawnTimer = 0.7;
+      runner.roadOffset = 0;
+      runner.obstacles = [];
+      runner.pickups = [];
+    }
+
+    function shiftRunnerLane(dir) {
+      if (gameState !== 'PLAYING' || selectedGameId !== 'runner') return;
+      const nextLane = Math.max(0, Math.min(2, runner.lane + dir));
+      if (nextLane !== runner.lane) {
+        runner.lane = nextLane;
+        sound.playSwipe();
+      }
+    }
+
+    function spawnRunnerRow() {
+      const blockedCount = Math.random() < 0.42 ? 2 : 1;
+      const lanes = [0, 1, 2].sort(() => Math.random() - 0.5);
+      const blockedLanes = lanes.slice(0, blockedCount);
+      const freeLane = lanes[blockedCount];
+
+      blockedLanes.forEach(l => {
+        runner.obstacles.push({
+          lane: l,
+          y: -50,
+          h: 44,
+          color: Math.random() > 0.5 ? '#ff007f' : '#ff9900'
+        });
+      });
+
+      if (freeLane !== undefined && Math.random() < 0.8) {
+        const isShieldOrb = Math.random() < 0.1;
+        runner.pickups.push({
+          lane: freeLane,
+          y: -50,
+          type: isShieldOrb ? 'SHIELD' : 'GEM',
+          collected: false
+        });
+      }
+    }
+
+    function updateRunner(dt) {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+      runner.speed = Math.min(820, runner.speed + dt * 11);
+      runner.distance += runner.speed * dt * 0.08;
+      runner.roadOffset = (runner.roadOffset + runner.speed * dt) % 60;
+      if (runner.invulnTimer > 0) runner.invulnTimer = Math.max(0, runner.invulnTimer - dt);
+
+      const targetX = getRunnerLaneX(runner.lane);
+      const laneLerp = pilot.id === 'yigithan' ? 19 : 14;
+      runner.x += (targetX - runner.x) * Math.min(1, dt * laneLerp);
+      runner.y = height * 0.74;
+
+      runner.spawnTimer -= dt;
+      if (runner.spawnTimer <= 0) {
+        spawnRunnerRow();
+        runner.spawnTimer = Math.max(0.46, 1.05 - (runner.speed - 350) / 750);
+      }
+
+      const roadW = Math.min(width * 0.88, 390);
+      const laneW = roadW / 3;
+
+      for (let i = runner.obstacles.length - 1; i >= 0; i--) {
+        const obs = runner.obstacles[i];
+        obs.y += runner.speed * dt;
+        const obsX = getRunnerLaneX(obs.lane);
+
+        if (obs.y > height + 60) {
+          runner.obstacles.splice(i, 1);
+          continue;
+        }
+
+        if (Math.abs(obs.y - runner.y) < 30 && Math.abs(obsX - runner.x) < laneW * 0.34) {
+          if (runner.invulnTimer > 0) {
+            runner.obstacles.splice(i, 1);
+            continue;
+          }
+          if (runner.shieldCharges > 0) {
+            runner.shieldCharges -= 1;
+            runner.invulnTimer = 1.0;
+            sound.playHit();
+            triggerShake(10);
+            spawnParticles(runner.x, runner.y, '#ff66cc', 22, 1.2);
+            runner.obstacles.splice(i, 1);
+            continue;
+          }
+          endGame(`${pilot.name} neon bariyere çarptı! Mesafe: ${Math.floor(runner.distance)}m`);
+          return;
+        }
+      }
+
+      for (let i = runner.pickups.length - 1; i >= 0; i--) {
+        const p = runner.pickups[i];
+        p.y += runner.speed * dt;
+        const px = getRunnerLaneX(p.lane);
+
+        if (p.y > height + 50) {
+          runner.pickups.splice(i, 1);
+          continue;
+        }
+
+        const magnetDist = pilot.id === 'yagiz' ? laneW * 0.95 : laneW * 0.42;
+        if (Math.abs(p.y - runner.y) < 42 && Math.abs(px - runner.x) < magnetDist) {
+          sound.playPowerup();
+          if (p.type === 'SHIELD') {
+            runner.shieldCharges = Math.min(2, runner.shieldCharges + 1);
+            spawnParticles(px, p.y, '#00ff88', 16, 1);
+          } else {
+            runner.gems += pilot.id === 'yagiz' ? 2 : 1;
+            spawnParticles(px, p.y, '#ffe600', 14, 0.9);
+          }
+          runner.pickups.splice(i, 1);
+        }
+      }
+
+      score = Math.floor(runner.distance * 10 + runner.gems * 50);
+      combo = pilot.id === 'yagiz' ? 2 : 1;
+      wave = Math.max(1, Math.floor(runner.speed / 120) - 1);
+    }
+
+    function drawRunner() {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+      const roadW = Math.min(width * 0.88, 390);
+      const leftEdge = (width - roadW) / 2;
+      const laneW = roadW / 3;
+
+      // Pist zemini
+      ctx.fillStyle = 'rgba(10, 16, 36, 0.92)';
+      ctx.fillRect(leftEdge, 0, roadW, height);
+
+      // Dış neon kenar çizgileri
+      ctx.strokeStyle = '#00f3ff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(leftEdge, 0);
+      ctx.lineTo(leftEdge, height);
+      ctx.moveTo(leftEdge + roadW, 0);
+      ctx.lineTo(leftEdge + roadW, height);
+      ctx.stroke();
+
+      // Şerit ayırıcı kesikli çizgiler
+      ctx.strokeStyle = 'rgba(0, 243, 255, 0.25)';
+      ctx.lineWidth = 2;
+      for (let l = 1; l <= 2; l++) {
+        const lx = leftEdge + laneW * l;
+        for (let y = runner.roadOffset - 60; y < height; y += 60) {
+          ctx.beginPath();
+          ctx.moveTo(lx, y);
+          ctx.lineTo(lx, y + 32);
+          ctx.stroke();
+        }
+      }
+
+      // Kristaller & Kalkan Küreleri
+      runner.pickups.forEach(p => {
+        const px = getRunnerLaneX(p.lane);
+        ctx.save();
+        ctx.translate(px, p.y);
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = p.type === 'SHIELD' ? '#00ff88' : '#ffe600';
+        ctx.fillStyle = p.type === 'SHIELD' ? '#00ff88' : '#ffe600';
+        ctx.beginPath();
+        if (p.type === 'SHIELD') {
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+        } else {
+          ctx.moveTo(0, -14);
+          ctx.lineTo(11, 0);
+          ctx.lineTo(0, 14);
+          ctx.lineTo(-11, 0);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Engeller
+      runner.obstacles.forEach(obs => {
+        const ox = getRunnerLaneX(obs.lane);
+        const bw = laneW * 0.74;
+        ctx.save();
+        ctx.shadowBlur = 16;
+        ctx.shadowColor = obs.color;
+        ctx.fillStyle = 'rgba(20, 8, 28, 0.95)';
+        ctx.strokeStyle = obs.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(ox - bw / 2, obs.y - obs.h / 2, bw, obs.h, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Uyarı şeritleri
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ox - bw * 0.25, obs.y - 10);
+        ctx.lineTo(ox + bw * 0.25, obs.y + 10);
+        ctx.moveTo(ox + bw * 0.25, obs.y - 10);
+        ctx.lineTo(ox - bw * 0.25, obs.y + 10);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Karakter
+      const tilt = (getRunnerLaneX(runner.lane) - runner.x) * 0.004;
+      ctx.save();
+      ctx.translate(runner.x, runner.y);
+      if (runner.shieldCharges > 0 || runner.invulnTimer > 0) {
+        ctx.strokeStyle = '#00ff88';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 28, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      drawCharacterArtwork(ctx, selectedPilotId, {
+        tilt,
+        dash: runner.shieldCharges > 0,
+        time: elapsedTime * 1.4,
+        scale: 1.15
+      });
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // OYUN 3: NEON JUMP (DİKEY PLATFORM TIRMANIŞI & TRAMBOLİN ZIPLAMA)
+    // =========================================================================
+    const jumper = {
+      x: width / 2,
+      y: height * 0.65,
+      vx: 0,
+      vy: 0,
+      gravity: 1350,
+      jumpVel: -690,
+      maxClimb: 0,
+      starsCollected: 0,
+      safetyBalloon: false,
+      platforms: [],
+      starsList: []
+    };
+
+    function createJumpPlatform(y, forceNormal = false) {
+      const pw = Math.min(96, width * 0.23);
+      const x = pw / 2 + 14 + Math.random() * (width - pw - 28);
+      const roll = Math.random();
+      let type = 'NORMAL';
+      if (!forceNormal) {
+        if (roll < 0.22) type = 'MOVING';
+        else if (roll < 0.36) type = 'SPRING';
+        else if (roll < 0.48) type = 'FRAGILE';
+      }
+      return {
+        x,
+        y,
+        w: pw,
+        h: 14,
+        type,
+        vx: type === 'MOVING' ? (Math.random() > 0.5 ? 110 : -110) : 0,
+        broken: false
+      };
+    }
+
+    function initJumpGame() {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+      jumper.x = width / 2;
+      jumper.y = height * 0.72;
+      jumper.vx = 0;
+      jumper.vy = jumper.jumpVel;
+      jumper.maxClimb = 0;
+      jumper.starsCollected = 0;
+      jumper.safetyBalloon = pilot.id === 'zeynep';
+      jumper.platforms = [];
+      jumper.starsList = [];
+
+      // Başlangıç güvenli taban platformu
+      jumper.platforms.push({
+        x: width / 2,
+        y: height * 0.82,
+        w: 130,
+        h: 16,
+        type: 'NORMAL',
+        vx: 0,
+        broken: false
+      });
+
+      const gap = 88;
+      for (let i = 1; i <= 12; i++) {
+        const py = height * 0.82 - i * gap;
+        const plat = createJumpPlatform(py, i < 3);
+        jumper.platforms.push(plat);
+        if (Math.random() < 0.45) {
+          jumper.starsList.push({ x: plat.x, y: py - 24, pulse: Math.random() * 5 });
+        }
+      }
+    }
+
+    function updateJump(dt) {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+
+      // Yatay kontrol (Klavye, Sol/Sağ butonlar veya Ekranda sürükleme)
+      let dir = 0;
+      if (keys['ArrowLeft'] || keys['KeyA']) dir -= 1;
+      if (keys['ArrowRight'] || keys['KeyD']) dir += 1;
+
+      const moveSpeed = pilot.id === 'yigithan' ? 480 : 400;
+      if (dir !== 0) {
+        jumper.vx = dir * moveSpeed;
+        pointer.active = false;
+      } else if (pointer.active) {
+        const dx = pointer.x - jumper.x;
+        jumper.vx = Math.max(-moveSpeed * 1.25, Math.min(moveSpeed * 1.25, dx * 7));
+      } else {
+        jumper.vx *= 0.86;
+      }
+
+      jumper.x += jumper.vx * dt;
+      // Ekranın bir ucundan çıkınca diğer ucundan girsin (klasik dikey zıplama mekaniği)
+      if (jumper.x < -16) jumper.x = width + 16;
+      if (jumper.x > width + 16) jumper.x = -16;
+
+      jumper.vy += jumper.gravity * dt;
+      jumper.y += jumper.vy * dt;
+
+      // Kayan platformları hareket ettir
+      jumper.platforms.forEach(p => {
+        if (p.type === 'MOVING') {
+          p.x += p.vx * dt;
+          if (p.x < p.w / 2 + 10 || p.x > width - p.w / 2 - 10) {
+            p.vx *= -1;
+          }
+        }
+      });
+
+      // Sadece aşağı düşerken platformlara basma kontrolü
+      const catchWidthBonus = pilot.id === 'yagiz' ? 10 : 0;
+      if (jumper.vy > 0) {
+        for (let i = 0; i < jumper.platforms.length; i++) {
+          const p = jumper.platforms[i];
+          if (p.broken) continue;
+
+          const footY = jumper.y + 18;
+          const prevFootY = footY - jumper.vy * dt;
+          if (
+            prevFootY <= p.y + 6 &&
+            footY >= p.y - 6 &&
+            Math.abs(jumper.x - p.x) <= p.w / 2 + 14 + catchWidthBonus
+          ) {
+            if (p.type === 'FRAGILE') {
+              p.broken = true;
+              sound.playExplosion(false);
+              spawnParticles(p.x, p.y, '#ff9900', 12, 0.8);
+            } else if (p.type === 'SPRING') {
+              const springMult = pilot.id === 'yigithan' ? 1.65 : 1.42;
+              jumper.vy = jumper.jumpVel * springMult;
+              sound.playJump(true);
+              spawnParticles(p.x, p.y, '#00ff88', 16, 1.1);
+            } else {
+              jumper.vy = jumper.jumpVel;
+              sound.playJump(false);
+              spawnParticles(p.x, p.y, '#00f3ff', 8, 0.6);
+            }
+            break;
+          }
+        }
+      }
+
+      // Kamera yukarı kaydırma (Karakter ekranın üst %42'sini geçerse)
+      const camThreshold = height * 0.42;
+      if (jumper.y < camThreshold) {
+        const diff = camThreshold - jumper.y;
+        jumper.y = camThreshold;
+        jumper.maxClimb += diff;
+
+        jumper.platforms.forEach(p => { p.y += diff; });
+        jumper.starsList.forEach(s => { s.y += diff; });
+      }
+
+      // Ekranın altından çıkan platformları yenile
+      jumper.platforms = jumper.platforms.filter(p => p.y < height + 40 && !p.broken);
+      let highestY = height;
+      jumper.platforms.forEach(p => { if (p.y < highestY) highestY = p.y; });
+
+      while (highestY > -40) {
+        highestY -= 86 + Math.random() * 14;
+        const newPlat = createJumpPlatform(highestY, false);
+        jumper.platforms.push(newPlat);
+        if (Math.random() < 0.45) {
+          jumper.starsList.push({ x: newPlat.x, y: highestY - 24, pulse: 0 });
+        }
+      }
+
+      // Yıldız toplama
+      for (let i = jumper.starsList.length - 1; i >= 0; i--) {
+        const s = jumper.starsList[i];
+        s.pulse += dt * 6;
+        if (s.y > height + 30) {
+          jumper.starsList.splice(i, 1);
+          continue;
+        }
+        if (Math.hypot(s.x - jumper.x, s.y - jumper.y) < 32) {
+          sound.playPowerup();
+          spawnParticles(s.x, s.y, '#ffe600', 14, 0.9);
+          jumper.starsCollected += pilot.id === 'yagiz' ? 2 : 1;
+          jumper.starsList.splice(i, 1);
+        }
+      }
+
+      // Aşağı düşme kontrolü (Zeynep'in kurtarma balonu varsa 1 kez kurtarır)
+      if (jumper.y > height + 36) {
+        if (jumper.safetyBalloon) {
+          jumper.safetyBalloon = false;
+          jumper.y = height - 20;
+          jumper.vy = jumper.jumpVel * 1.5;
+          sound.playPowerup();
+          triggerShake(8);
+          spawnParticles(jumper.x, height - 20, '#ff66cc', 24, 1.3);
+        } else {
+          endGame(`${pilot.name} boşluğa düştü! Yükseklik: ${Math.floor(jumper.maxClimb / 10)}m`);
+          return;
+        }
+      }
+
+      score = Math.floor(jumper.maxClimb * 0.5 + jumper.starsCollected * 60);
+      combo = pilot.id === 'yagiz' ? 2 : 1;
+      wave = Math.max(1, Math.floor(jumper.maxClimb / 1500) + 1);
+    }
+
+    function drawJump() {
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+
+      // Dikey yükseklik çizgileri
+      ctx.strokeStyle = 'rgba(0, 255, 136, 0.05)';
+      ctx.lineWidth = 1;
+      const offset = jumper.maxClimb % 80;
+      for (let y = offset; y < height; y += 80) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Platformlar
+      jumper.platforms.forEach(p => {
+        if (p.broken) return;
+        const colors = {
+          NORMAL: '#00f3ff',
+          MOVING: '#b829ff',
+          SPRING: '#00ff88',
+          FRAGILE: '#ff9900'
+        };
+        const col = colors[p.type] || '#00f3ff';
+
+        ctx.save();
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = col;
+        ctx.fillStyle = 'rgba(10, 16, 36, 0.92)';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        if (p.type === 'SPRING') {
+          ctx.fillStyle = '#00ff88';
+          ctx.fillRect(p.x - 12, p.y - p.h / 2 - 5, 24, 5);
+        }
+        ctx.restore();
+      });
+
+      // Yıldızlar
+      jumper.starsList.forEach(s => {
+        ctx.save();
+        ctx.translate(s.x, s.y + Math.sin(s.pulse) * 3);
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#ffe600';
+        ctx.fillStyle = '#ffe600';
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? 10 : 4.5;
+          const ang = (i * Math.PI) / 5 - Math.PI / 2;
+          const px = Math.cos(ang) * rad;
+          const py = Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Karakter
+      const tilt = Math.max(-0.25, Math.min(0.25, jumper.vx / 1400));
+      ctx.save();
+      ctx.translate(jumper.x, jumper.y);
+      if (jumper.safetyBalloon) {
+        ctx.strokeStyle = '#ff66cc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 27, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      drawCharacterArtwork(ctx, selectedPilotId, {
+        tilt,
+        dash: jumper.vy < -720,
+        time: elapsedTime,
+        scale: 1.08
+      });
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // OYUN BAŞLATMA, DURAKLATMA, MENÜ GEÇİŞLERİ VE HUD
+    // =========================================================================
+    function updateControlVisibility() {
+      if (gameState !== 'PLAYING') {
+        hudEl.classList.add('hidden');
+        mobileControlsEl.classList.add('hidden');
+        return;
+      }
+
+      hudEl.classList.remove('hidden');
+      mobileControlsEl.classList.remove('hidden');
+
+      if (selectedGameId === 'drift') {
+        driftControlsEl.style.display = 'flex';
+        laneControlsEl.style.display = 'none';
+        driftBarsWrap.style.display = 'block';
+        extraStatusLabel.style.display = 'none';
+      } else {
+        driftControlsEl.style.display = 'none';
+        laneControlsEl.style.display = 'flex';
+        driftBarsWrap.style.display = 'none';
+        extraStatusLabel.style.display = 'block';
+      }
+    }
+
+    function startSelectedGame() {
+      sound.init();
+      score = 0;
+      combo = 1;
+      comboTimer = 0;
+      wave = 1;
+      difficulty = 1;
+      screenShake = 0;
+      particles = [];
+      pointer.active = false;
+      resetJoystick();
+
+      const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+      activePilotLabel.textContent = pilot.name;
+      highScoreDisplay.textContent = getHighScore(selectedGameId);
+
+      if (selectedGameId === 'drift') initDriftGame();
+      else if (selectedGameId === 'runner') initRunnerGame();
+      else if (selectedGameId === 'jump') initJumpGame();
+
+      pauseBtn.textContent = '⏸';
+      gameState = 'PLAYING';
+      updateControlVisibility();
+      updateHUD();
+
+      hubOverlay.classList.add('hidden');
+      startOverlay.classList.add('hidden');
+      pauseOverlay.classList.add('hidden');
+      gameOverOverlay.classList.add('hidden');
+    }
+
+    function openGameHub() {
+      gameState = 'HUB';
+      resetJoystick();
+      updateControlVisibility();
+      renderGameHubCards();
+      hubOverlay.classList.remove('hidden');
+      startOverlay.classList.add('hidden');
+      pauseOverlay.classList.add('hidden');
+      gameOverOverlay.classList.add('hidden');
+    }
+
+    function openCharacterSelect() {
+      gameState = 'SELECT';
+      resetJoystick();
+      updateControlVisibility();
+      renderPilotCards();
+      hubOverlay.classList.add('hidden');
+      startOverlay.classList.remove('hidden');
+      pauseOverlay.classList.add('hidden');
+      gameOverOverlay.classList.add('hidden');
+    }
+
+    function togglePause() {
+      if (gameState === 'PLAYING') {
+        gameState = 'PAUSED';
+        const pilot = PILOTS[selectedPilotId] || PILOTS.yigithan;
+        const game = GAMES[selectedGameId] || GAMES.drift;
+        pausePilotInfo.textContent = `${game.name} • Pilot: ${pilot.name} • Skor: ${score}`;
+        pauseBtn.textContent = '▶';
+        pauseOverlay.classList.remove('hidden');
+      } else if (gameState === 'PAUSED') {
+        gameState = 'PLAYING';
+        pauseBtn.textContent = '⏸';
+        pauseOverlay.classList.add('hidden');
+      }
+    }
+
+    function endGame(reasonText) {
+      gameState = 'GAMEOVER';
+      updateControlVisibility();
+      sound.playExplosion(true);
+      triggerShake(16);
+
+      setHighScore(selectedGameId, score);
+      const best = getHighScore(selectedGameId);
+      highScoreDisplay.textContent = best;
+
+      gameOverPilotInfo.textContent = reasonText;
+      finalScoreEl.textContent = score;
+      finalHighScoreEl.textContent = best;
+      gameOverOverlay.classList.remove('hidden');
+    }
+
+    function updateHUD() {
+      scoreDisplay.textContent = score;
+      comboDisplay.textContent = `x${combo}`;
+      waveDisplay.textContent = `S${wave}`;
+
+      const best = Math.max(score, getHighScore(selectedGameId));
+      highScoreDisplay.textContent = best;
+
+      if (selectedGameId === 'drift') {
+        const shieldPct = Math.max(0, (player.shield / player.maxShield) * 100);
+        shieldBar.style.width = `${shieldPct}%`;
+
+        const dashReadyPct = Math.max(0, Math.min(100, (1 - player.dashCooldown / player.dashMaxCooldown) * 100));
+        dashBar.style.width = `${dashReadyPct}%`;
+
+        if (dashReadyPct >= 100) mobileDashBtn.classList.remove('cooldown');
+        else mobileDashBtn.classList.add('cooldown');
+
+        if (player.weaponType !== 'NORMAL' && player.weaponTimer > 0) {
+          powerupBadge.style.display = 'block';
+          const label = player.weaponType === 'TRIPLE' ? '⚡ ÜÇLÜ' : '🔥 SERİ';
+          powerupBadge.textContent = `${label} ${player.weaponTimer.toFixed(1)}s`;
+        } else {
+          powerupBadge.style.display = 'none';
+        }
+      } else if (selectedGameId === 'runner') {
+        powerupBadge.style.display = 'none';
+        extraStatusLabel.textContent = `💎 ${runner.gems}  🛡️ ${runner.shieldCharges}`;
+      } else if (selectedGameId === 'jump') {
+        powerupBadge.style.display = 'none';
+        extraStatusLabel.textContent = `⭐ ${jumper.starsCollected}  ${jumper.safetyBalloon ? '🎈 KALKAN' : ''}`;
+      }
+    }
+
+    // =========================================================================
+    // ANA GÜNCELLEME VE ÇİZİM DÖNGÜSÜ
+    // =========================================================================
+    function update(dt) {
+      elapsedTime += dt;
+
+      stars.forEach(s => {
+        s.y += s.speed * dt * (gameState === 'PLAYING' ? 1.2 : 0.55);
+        if (s.y > height) {
+          s.y = -4;
+          s.x = Math.random() * width;
+        }
+      });
+
+      if (screenShake > 0) {
+        screenShake = Math.max(0, screenShake - dt * 45);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      if (gameState !== 'PLAYING') return;
+
+      if (selectedGameId === 'drift') updateDrift(dt);
+      else if (selectedGameId === 'runner') updateRunner(dt);
+      else if (selectedGameId === 'jump') updateJump(dt);
+
+      if (gameState === 'PLAYING') updateHUD();
+    }
+
+    function draw() {
+      ctx.save();
+
+      if (screenShake > 0) {
+        ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+      }
+
+      ctx.fillStyle = '#05070f';
+      ctx.fillRect(0, 0, width, height);
+
+      stars.forEach(s => {
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = s.color;
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+      });
+      ctx.globalAlpha = 1;
+
+      if (gameState === 'PLAYING' || gameState === 'PAUSED') {
+        if (selectedGameId === 'drift') drawDrift();
+        else if (selectedGameId === 'runner') drawRunner();
+        else if (selectedGameId === 'jump') drawJump();
       }
 
       particles.forEach(p => {
@@ -2108,9 +2902,6 @@
       ctx.restore();
     }
 
-    // =========================================================================
-    // OYUN DÖNGÜSÜ (GAME LOOP)
-    // =========================================================================
     function gameLoop(timestamp) {
       if (!lastTime) lastTime = timestamp;
       const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
@@ -2123,9 +2914,7 @@
     }
 
     // =========================================================================
-    // OLAY DİNLEYİCİLERİ (KLAVYE, FARE, DOKUNMATİK, BUTONLAR)
-    // =========================================================================
-    // MOBİL DOKUNMATİK, JOYSTICK VE KLAVYE OLAY DİNLEYİCİLERİ
+    // KONTROLLER (JOYSTICK, SWIPE, DOKUNMATİK BUTONLAR, KLAVYE)
     // =========================================================================
     function resetJoystick() {
       joystick.active = false;
@@ -2167,20 +2956,71 @@
     });
 
     joystickZone.addEventListener('pointerup', (e) => {
-      if (e.pointerId === joystick.touchId) {
-        resetJoystick();
-      }
+      if (e.pointerId === joystick.touchId) resetJoystick();
     });
-
     joystickZone.addEventListener('pointercancel', resetJoystick);
 
-    // Dokunmatik ekranda parmağın karakteri kapatmaması için 52px yukarı ofset uygula
+    leftSteerBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sound.init();
+      if (selectedGameId === 'runner') shiftRunnerLane(-1);
+      else if (selectedGameId === 'jump') keys['ArrowLeft'] = true;
+    });
+    leftSteerBtn.addEventListener('pointerup', () => { keys['ArrowLeft'] = false; });
+    leftSteerBtn.addEventListener('pointercancel', () => { keys['ArrowLeft'] = false; });
+
+    rightSteerBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sound.init();
+      if (selectedGameId === 'runner') shiftRunnerLane(1);
+      else if (selectedGameId === 'jump') keys['ArrowRight'] = true;
+    });
+    rightSteerBtn.addEventListener('pointerup', () => { keys['ArrowRight'] = false; });
+    rightSteerBtn.addEventListener('pointercancel', () => { keys['ArrowRight'] = false; });
+
     function setPointerTarget(e) {
-      const touchOffsetY = e.pointerType === 'touch' ? -52 : 0;
+      const touchOffsetY = (e.pointerType === 'touch' && selectedGameId === 'drift') ? -52 : 0;
       pointer.active = true;
       pointer.x = e.clientX;
       pointer.y = Math.max(64, e.clientY + touchOffsetY);
     }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      sound.init();
+      if (gameState !== 'PLAYING') return;
+      if (e.button === 2 && selectedGameId === 'drift') {
+        triggerDash();
+        return;
+      }
+      pointer.startX = e.clientX;
+      pointer.startY = e.clientY;
+      pointer.swiped = false;
+      if (!joystick.active) setPointerTarget(e);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (gameState !== 'PLAYING') return;
+
+      // Neon Runner için parmak kaydırma (swipe) algılama
+      if (selectedGameId === 'runner' && pointer.active && !pointer.swiped) {
+        const diffX = e.clientX - pointer.startX;
+        if (Math.abs(diffX) > 28) {
+          shiftRunnerLane(diffX > 0 ? 1 : -1);
+          pointer.swiped = true;
+        }
+        return;
+      }
+
+      if (!joystick.active) setPointerTarget(e);
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      if (selectedGameId === 'runner' || selectedGameId === 'jump') {
+        pointer.active = false;
+      }
+    });
+
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     window.addEventListener('keydown', (e) => {
       keys[e.code] = true;
@@ -2192,43 +3032,18 @@
         }
       }
 
-      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
-        triggerDash();
+      if (gameState === 'PLAYING' && selectedGameId === 'runner') {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') shiftRunnerLane(-1);
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') shiftRunnerLane(1);
       }
 
-      if (e.code === 'Space' && gameState === 'PLAYING') {
-        e.preventDefault();
-        if (player.fireCooldown <= 0) {
-          firePlayerWeapon();
-          player.fireCooldown = player.baseFireRate * 0.7;
-        }
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+        triggerDash();
       }
     });
 
     window.addEventListener('keyup', (e) => {
       keys[e.code] = false;
-    });
-
-    canvas.addEventListener('pointermove', (e) => {
-      if (gameState === 'PLAYING' && !joystick.active) {
-        setPointerTarget(e);
-      }
-    });
-
-    canvas.addEventListener('pointerdown', (e) => {
-      sound.init();
-      if (gameState !== 'PLAYING') return;
-      if (e.button === 2) {
-        triggerDash();
-        return;
-      }
-      if (!joystick.active) {
-        setPointerTarget(e);
-      }
-    });
-
-    canvas.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
     });
 
     mobileDashBtn.addEventListener('pointerdown', (e) => {
@@ -2237,35 +3052,26 @@
       triggerDash();
     });
 
-    sound.toggleMute = function() {
-      this.muted = !this.muted;
-      muteBtn.textContent = this.muted ? '🔇' : '🔊';
-    };
-
     muteBtn.addEventListener('click', () => {
       sound.init();
       sound.toggleMute();
     });
 
-    pauseBtn.addEventListener('click', () => {
-      togglePause();
-    });
+    pauseBtn.addEventListener('click', togglePause);
+    hubTopBtn.addEventListener('click', openGameHub);
+    changePilotTopBtn.addEventListener('click', openCharacterSelect);
+    backToHubFromSelectBtn.addEventListener('click', openGameHub);
 
-    changePilotTopBtn.addEventListener('click', () => {
-      openCharacterSelect();
-    });
+    resumeBtn.addEventListener('click', togglePause);
+    pauseSelectBtn.addEventListener('click', openCharacterSelect);
+    pauseHubBtn.addEventListener('click', openGameHub);
 
-    resumeBtn.addEventListener('click', () => {
-      togglePause();
-    });
-
-    pauseSelectBtn.addEventListener('click', () => {
-      openCharacterSelect();
-    });
-
-    restartBtn.addEventListener('click', resetGame);
+    restartBtn.addEventListener('click', startSelectedGame);
     backToSelectBtn.addEventListener('click', openCharacterSelect);
+    backToHubBtn.addEventListener('click', openGameHub);
 
+    // Başlangıçta Ana Oyun Seçim Merkezini aç
+    renderGameHubCards();
     requestAnimationFrame(gameLoop);
   </script>
 </body>
