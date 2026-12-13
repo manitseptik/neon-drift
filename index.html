@@ -655,16 +655,16 @@
   <div id="startOverlay" class="overlay">
     <div class="card">
       <div class="game-title">NEON DRIFT</div>
-      <p class="subtitle">Pilotunu seç ve neon fırtınasında göreve başla. İstersen karttan kendi görselini de test edebilirsin.</p>
+      <p class="subtitle">Kartları kaydır, pilotunu seç ve başla! Ekranda parmağını kaydırarak veya sol alttaki joystick ile yön ver.</p>
 
       <div class="pilot-grid" id="pilotGrid">
         <!-- Kartlar JS ile oluşturulur -->
       </div>
 
       <div class="controls-strip">
-        <span><strong>Hareket:</strong> WASD / Ok Tuşları / Fare / Dokunmatik</span>
-        <span><strong>Ateş:</strong> Otomatik veya Boşluk</span>
-        <span><strong>Dash:</strong> Shift / Sağ Tık</span>
+        <span><strong>Dokunmatik:</strong> Ekranda Sürükle / Sol Joystick</span>
+        <span><strong>Ateş:</strong> Otomatik</span>
+        <span><strong>Dash:</strong> Sağ Alt Buton</span>
         <span><strong>Duraklat:</strong> P / Esc</span>
       </div>
     </div>
@@ -1764,6 +1764,13 @@
 
       player.x = Math.max(player.radius + 10, Math.min(width - player.radius - 10, player.x));
       player.y = Math.max(player.radius + 54, Math.min(height - player.radius - 24, player.y));
+
+      const vxInstant = (player.x - prevX) / Math.max(dt, 0.001);
+      const targetTilt = Math.max(-0.28, Math.min(0.28, vxInstant / 1600));
+      player.tilt += (targetTilt - player.tilt) * Math.min(1, dt * 14);
+
+      playerTrail.push({
+        x: player.x,
         y: player.y,
         tilt: player.tilt,
         life: 0.2,
